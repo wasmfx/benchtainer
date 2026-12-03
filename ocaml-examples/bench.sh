@@ -12,6 +12,11 @@ declare -A style_flags=(
     [cps]="--effects=cps "
     [wasmfx]="--effects=native "
 )
+declare -A benchmarks=(
+    [itersum]=""
+    [treesum]=""
+    [pi]=""
+)
 
 opt_levels=("--opt=3 ")
 
@@ -40,14 +45,19 @@ cd _build/default
 
 for engine in "${!engine_flags[@]}"; do
   for style in "${!style_flags[@]}"; do
-    cd ${engine}_${style}
-    hyperfine --warmup 1 --runs 2 \
-      --export-json ../../../results/results_${engine}_${style}.json \
-      -L benchmark itersum,treesum \
-      -L engine $engine \
-      -L style $style \
-      ../../../run-scripts/{benchmark}_{engine}.sh
-    cd ..
+    for benchmark in "${!benchmarks[@]}"; do
+      if [ "${engine}" != "d8" -a "${benchmark}" == "pi" ];
+      then continue;
+      fi
+      cd ${engine}_${style}
+      hyperfine --warmup 1 --runs 11 \
+        --export-json ../../../results/results_${benchmark}_${engine}_${style}.json \
+        -L benchmark "${benchmark}" \
+        -L engine "${engine}" \
+        -L style "${style}" \
+        ../../../run-scripts/{benchmark}_{engine}.sh
+      cd ..
+    done
   done
 done
 
