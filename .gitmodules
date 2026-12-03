@@ -12,10 +12,10 @@
 	url = https://github.com/wasmfx/wasmfxtime.git
 [submodule "virgil"]
 	path = virgil
-	url = git@github.com:titzer/virgil.git
+	url = https://github.com/titzer/virgil.git
 [submodule "wizard-engine"]
 	path = wizard-engine
-	url = git@github.com:titzer/wizard-engine.git
+	url = https://github.com/titzer/wizard-engine.git
 [submodule "depot_tools"]
 	path = depot_tools
 	url = https://chromium.googlesource.com/chromium/tools/depot_tools.git
