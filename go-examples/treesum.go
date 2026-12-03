@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"slices"
 	"strconv"
 	"time"
 )
@@ -65,22 +66,47 @@ func runsum(n int32) {
 }
 
 func main() {
-	print("hi\n")
-	first, err := strconv.Atoi(os.Args[1])
+	arg, err := strconv.Atoi(os.Args[1])
 	if err != nil {
 		panic("arg not parsed as int32")
 	}
-	last, err := strconv.Atoi(os.Args[2])
-	if err != nil {
-		panic("arg not parsed as int32")
+	if arg > 24 {
+		panic("arg too large! (max 24 for go)")
 	}
 
-	for i := int32(first); i <= int32(last); i++ {
+	var results []time.Duration
+
+	size := int32(arg)
+
+	runs := 11 // To match experimental methodology
+	for i := 0; i < runs; i++ {
 		start := time.Now()
-		runsum(i)
-		fmt.Println(i)
-		fmt.Println("Time: ", time.Since(start))
+		runsum(size)
+		fmt.Println("Benchmark size: ", size)
+		result := time.Since(start)
+		fmt.Println("Time: ", result)
+		results = append(results, result)
 	}
+	slices.Sort(results)
+	fmt.Println("  Results: ", results)
+	median := results[5]
+	fmt.Println("  Median: ", median)
+	//	fmt.Println("  Range: ", results[10]-results[0])
+	min := results[0]
+	max := results[10]
+	fmt.Println("  Min-Max: ", min, max)
+	p20 := results[2]
+	p80 := results[8]
+	fmt.Println("  p20-p80 quantile range: ", p80-p20)
+
+	total := time.Duration(0)
+	for _, x := range results {
+		total += x
+	}
+	n := len(results)
+	mean_ms := total.Milliseconds() / int64(len(results))
+	fmt.Println("median,min,max,p20,p80,n,mean,language,benchmark")
+	fmt.Println(median.Milliseconds(), ",", min.Milliseconds(), ",", max.Milliseconds(), ",", p20.Milliseconds(), ",", p80.Milliseconds(), ",", n, ",", mean_ms, ",go,treesum")
 }
 
 // ok:wq

@@ -13,3 +13,5 @@ echo "benchmark,engine,style,mean,median,min,max,language" > tmp/ocaml-results.c
 jq .results.[] ocaml-examples/results/*.json \
   | jq --raw-output '[.parameters.benchmark, .parameters.engine, .parameters.style, .mean, .median, .min, .max, "ocaml"] | @csv' \
   >> tmp/ocaml-results.csv
+
+grep , go-examples/results/go-results.csv > tmp/go-results.csv

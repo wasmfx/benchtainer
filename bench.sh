@@ -9,6 +9,9 @@ which figlet && figlet c
 which figlet && figlet kotlin
 (cd kotlin-examples; ./bench.sh)
 
+which figlet && figlet go
+(cd go-examples; ./bench.sh)
+
 analysis/merge.sh  # Reconcile and tag data from all the languages into one pot.
 analysis/plot_crosslang.py
 
