@@ -2,10 +2,12 @@
 
 set -e
 
-figlet ocaml
+which figlet && figlet ocaml
 (cd ocaml-examples; ./bench.sh)
+
 which figlet && figlet c
 (cd fiber-c; analysis/bench.py)
+
 which figlet && figlet kotlin
 (cd kotlin-examples; ./bench.sh)
 
