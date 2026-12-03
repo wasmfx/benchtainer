@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Grab a representative CSV header (hoping they're all the same!)
+# Grab a representative CSV header for C (hoping they're all the same!)
 sed -n '1p' fiber-c/bench_results/results/results_*.csv | sed 's/$/,language/' > tmp/c-results.csv
 # Grab the data from following the 1st line.
 for file in fiber-c/bench_results/results/results_*.csv
