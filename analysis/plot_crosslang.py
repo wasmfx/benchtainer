@@ -79,6 +79,13 @@ merged = pd.merge(
 ).drop(columns=["style_wasmfx", "style_baseline"])
 
 
+merged["median_baseline"] = pd.to_numeric(merged["median_baseline"], errors="coerce")
+merged["median_wasmfx"] = pd.to_numeric(merged["median_wasmfx"], errors="coerce")
+merged["min_baseline"] = pd.to_numeric(merged["min_baseline"], errors="coerce")
+merged["min_wasmfx"] = pd.to_numeric(merged["min_wasmfx"], errors="coerce")
+merged["max_baseline"] = pd.to_numeric(merged["max_baseline"], errors="coerce")
+merged["max_wasmfx"] = pd.to_numeric(merged["max_wasmfx"], errors="coerce")
+
 merged["ratio"] = merged["median_baseline"] / merged["median_wasmfx"]
 merged["range_baseline"] = merged["max_baseline"] - merged["min_baseline"]
 merged["range_wasmfx"] = merged["max_wasmfx"] - merged["min_wasmfx"]
