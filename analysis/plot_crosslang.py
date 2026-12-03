@@ -34,6 +34,9 @@ with open("tmp/kotlin-results.csv") as f:
 with open("tmp/ocaml-results.csv") as f:
     ocaml = pd.read_csv(f)
 
+with open("tmp/go-results.csv") as f:
+    go = pd.read_csv(f)
+
 with open("tmp/c-results.csv") as f:
     c = pd.read_csv(f)
     c["benchmark"] = c["parameter_benchmark"]
@@ -42,6 +45,7 @@ with open("tmp/c-results.csv") as f:
 
 df = pd.concat([
     c[["median", "min", "max", "mean", "stddev", "language", "benchmark", "engine", "style"]],
+    go[["median", "min", "max", "mean", "language", "benchmark", "engine", "style"]],
     ocaml[["median", "min", "max", "mean", "language", "benchmark", "engine", "style"]],
     kotlin[["median", "min", "max", "mean", "language", "benchmark", "engine", "style"]]
     ]).reset_index(drop=True)
