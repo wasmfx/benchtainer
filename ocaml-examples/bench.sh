@@ -21,6 +21,7 @@ declare -A benchmarks=(
 opt_levels=("--opt=3 ")
 
 python3 build.py
+mkdir results
 
 for engine in "${!engine_flags[@]}"; do
   for style in "${!style_flags[@]}"; do
