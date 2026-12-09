@@ -18,7 +18,6 @@ $(ASM_WASM_FILE).wasm: $(ASM_WASM_FILE).wat
 out/%.wasm: out/%.pre.wasm $(ASM_WASM_FILE).wasm
 	$(WASM_MERGE) $(@:.wasm=.pre.wasm) "main" $(ASM_WASM_FILE).wasm "wasmfx" -o $@.unopt
 	$(WASM_OPT) -O3 $(BINARYEN_ARGS) $@.unopt -o $@
-	#cp $@.unopt $@
 
 out/%.pre.wasm: %.go
 	GOOS=wasip1 GOARCH=wasm $(EXPERIMENT_GO) build -o $@ $<

@@ -2,7 +2,12 @@
 
 set -e
 
-OUT=/go-examples/results/go-results.csv
+if [ -z "${ROOT}" ];
+then
+    ROOT=/opt/wasmfx
+fi
+
+OUT=./results/go-results.csv
 mkdir -p $(dirname $OUT)
 echo > $OUT
 
@@ -28,13 +33,13 @@ BASELINE_GO=/go/bin/go EXPERIMENT_GO=/go-mine/bin/go CUSTOM_GO_ROOT=/go-mine/src
          out/treesum-baseline.wasm
 
 which figlet && figlet pi
-/v8/v8/out/x64.release/d8 --wasm-wasmfx /go-examples/load.mjs -- /go-examples/out/pi.wasm | sed 's/,language/,language,engine,style/' | sed 's/,go/,go,d8,wasmfx/' >> $OUT
-/v8/v8/out/x64.release/d8 --wasm-wasmfx /go-examples/load.mjs -- /go-examples/out/pi-baseline.wasm | sed 's/,language/,language,engine,style/'  | sed 's/,go/,go,d8,baseline/' >> $OUT
+${ROOT}/v8/v8/out/x64.release/d8 --wasm-wasmfx ./load.mjs -- ./out/pi.wasm | sed 's/,language/,language,engine,style/' | sed 's/,go/,go,d8,wasmfx/' >> $OUT
+${ROOT}/v8/v8/out/x64.release/d8 --wasm-wasmfx ./load.mjs -- ./out/pi-baseline.wasm | sed 's/,language/,language,engine,style/'  | sed 's/,go/,go,d8,baseline/' >> $OUT
 
 which figlet && figlet itersum
-/v8/v8/out/x64.release/d8 --wasm-wasmfx /go-examples/load.mjs -- /go-examples/out/itersum.wasm 10000000 | sed 's/,language/,language,engine,style/'  | sed 's/,go/,go,d8,wasmfx/' >> $OUT
-/v8/v8/out/x64.release/d8 --wasm-wasmfx /go-examples/load.mjs -- /go-examples/out/itersum-baseline.wasm 10000000 | sed 's/,language/,language,engine,style/'  | sed 's/,go/,go,d8,baseline/' >> $OUT
+${ROOT}/v8/v8/out/x64.release/d8 --wasm-wasmfx ./load.mjs -- ./out/itersum.wasm 10000000 | sed 's/,language/,language,engine,style/'  | sed 's/,go/,go,d8,wasmfx/' >> $OUT
+${ROOT}/v8/v8/out/x64.release/d8 --wasm-wasmfx ./load.mjs -- ./out/itersum-baseline.wasm 10000000 | sed 's/,language/,language,engine,style/'  | sed 's/,go/,go,d8,baseline/' >> $OUT
 
 which figlet && figlet treesum
-/v8/v8/out/x64.release/d8 --wasm-wasmfx /go-examples/load.mjs -- /go-examples/out/treesum.wasm 24 | sed 's/,language/,language,engine,style/'  | sed 's/,go/,go,d8,wasmfx/' >> $OUT
-/v8/v8/out/x64.release/d8 --wasm-wasmfx /go-examples/load.mjs -- /go-examples/out/treesum-baseline.wasm 24 | sed 's/,language/,language,engine,style/'  | sed 's/,go/,go,d8,baseline/' >> $OUT
+${ROOT}/v8/v8/out/x64.release/d8 --wasm-wasmfx ./load.mjs -- ./out/treesum.wasm 24 | sed 's/,language/,language,engine,style/'  | sed 's/,go/,go,d8,wasmfx/' >> $OUT
+${ROOT}/v8/v8/out/x64.release/d8 --wasm-wasmfx ./load.mjs -- ./out/treesum-baseline.wasm 24 | sed 's/,language/,language,engine,style/'  | sed 's/,go/,go,d8,baseline/' >> $OUT
