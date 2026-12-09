@@ -169,7 +169,7 @@ for i, benchmark in enumerate(benchmarks):
         width=bar_width * 0.9,
         label=benchmark,
         color=COLORS[benchmark],
-        yerr=[ratio_to_min, ratio_to_max],
+#        yerr=[ratio_to_min, ratio_to_max],
         capsize=3,
         edgecolor="black",
         linewidth=0.6,
