@@ -16,12 +16,8 @@ which figlet && figlet kotlin
 (cd kotlin-examples; ./bench.sh)
 
 which figlet && figlet go
-sudo docker run \
-    --mount type=bind,src=/home/ezra/gotainer/go,dst=/go-mine \
-    --mount type=bind,src=/home/ezra/benchtainer/go-examples,dst=/go-examples \
-    -it \
-    gotainer \
-    /go-examples/bench.sh
+(cd go/src; ./make.bash)
+(cd go-examples; ./bench.sh)
 
 analysis/merge.sh  # Reconcile and tag data from all the languages into one pot.
 
