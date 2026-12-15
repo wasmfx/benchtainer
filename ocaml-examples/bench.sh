@@ -25,7 +25,7 @@ declare -A benchmarks=(
 opt_levels=("--opt=3 ")
 
 python3 build.py
-mkdir results
+mkdir -p results
 
 for engine in "${!engine_flags[@]}"; do
   for style in "${!style_flags[@]}"; do
@@ -42,7 +42,6 @@ for engine in "${!engine_flags[@]}"; do
 done
 
 export PATH="/opt/wasmfx/binaryen/bin:$PATH"
-source ~/.bashrc
 dune build
 
 # Run benchmarks for each of the executables in their respective directories
