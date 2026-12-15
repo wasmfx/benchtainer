@@ -5,16 +5,17 @@ BINARYEN_ARGS=--enable-nontrapping-float-to-int --enable-multimemory --enable-ex
 WASM_MERGE=$(BINARYEN)/bin/wasm-merge $(BINARYEN_ARGS)
 WASM_OPT=$(BINARYEN)/bin/wasm-opt $(BINARYEN_ARGS)
 
-PACKAGED_GO=/usr/lib/go-1.25/bin/go
 BASELINE_GO?=/root/benchtainer/go/bin/go
 EXPERIMENT_GO?=/root/benchtainer/go/bin/go
 
+all: out/itersum-wasmfx.wasm out/itersum-baseline.wasm out/treesum-wasmfx.wasm out/treesum-baseline.wasm out/pi-wasmfx.wasm out/pi-baseline.wasm
 
-out/%.wasm: %.go
-	GOOS=wasip1 GOWASM=stackswitch GOARCH=wasm $(EXPERIMENT_GO) build -o $@ $<
+
+out/%-wasmfx.wasm: %.go
+	GOOS=wasip1 GOARCH=wasm GOWASM=stackswitch $(EXPERIMENT_GO) build -o $@ $<
 
 out/%-baseline.wasm: %.go
-	GOTOOLCHAIN=local GOOS=wasip1 GOARCH=wasm $(BASELINE_GO) build -o $@ $<
+	GOTOOLCHAIN=local GOOS=wasip1 GOARCH=wasm GOWASM='' $(BASELINE_GO) build -o $@ $<
 
 out/%.pre.js.wasm: %.go
 	GOOS=js GOARCH=wasm /go/bin/go build -o $@ $<
