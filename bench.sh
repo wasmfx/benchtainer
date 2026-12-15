@@ -4,7 +4,7 @@ set -e
 
 TIMESTAMP=$(date -I)
 
-echo Runnning benchmark build and run at $(date) ($TIMESTAMP)
+echo Runnning benchmark build and run at $(date) \($TIMESTAMP\)
 
 which figlet && figlet ocaml
 (cd ocaml-examples; eval $(opam env); ./setup.sh; ./bench.sh)
