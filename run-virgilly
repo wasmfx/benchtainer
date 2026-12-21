@@ -1,5 +1,0 @@
-#!/bin/sh
-
-PATH=$PATH:/virgil/bin
-
-exec $*
