@@ -4,7 +4,8 @@ set -e
 
 TIMESTAMP=$(date -I)
 
-echo Runnning benchmark build and run at $(date) \($TIMESTAMP\)
+echo
+echo Running benchmark build and run at $(date) \($TIMESTAMP\)
 
 which figlet && figlet ocaml
 (cd ocaml-examples; eval $(opam env); ./setup.sh; ./bench.sh)
@@ -29,3 +30,6 @@ cp benchmark_comparison.* results/${TIMESTAMP}/
 
 (cd fiber-c; analysis/c-results.py bench_results/results/results_*.json)
 cp fiber-c/benchmark-results.* results/${TIMESTAMP}/
+
+echo
+echo Finished at $(date) \($TIMESTAMP\)
