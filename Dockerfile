@@ -54,7 +54,6 @@ RUN PATH=$PATH:/virgil/bin make
 COPY wizard-engine /wizard-engine
 WORKDIR /wizard-engine
 RUN PATH=$PATH:/virgil/bin make -j
-COPY run-virgilly /run-virgilly
 
 ## Wasmfx-tools
 
