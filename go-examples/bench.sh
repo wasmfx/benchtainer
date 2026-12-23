@@ -3,7 +3,7 @@
 set -e
 
 ROOT=${ROOT:-/opt/wasmfx}
-OUT=${OUT:-/results/go-results.csv}
+OUT=${OUT:-./results/go-results.csv}
 mkdir -p $(dirname $OUT)
 echo > $OUT
 
